@@ -13,6 +13,8 @@ export interface AppVersionToastLabels {
 }
 
 export interface AppVersionToastProps {
+  /** @deprecated Update checks ignore this option. Set `endpoint` for a custom web URL. */
+  apiEndpoint?: string;
   endpoint?: string;
   pollIntervalMs?: number;
   packageVersion?: string;

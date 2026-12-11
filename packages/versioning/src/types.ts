@@ -44,6 +44,8 @@ export type WebVersionMetadata =
   | { status: "unavailable" };
 
 export interface UseAppVersionUpdateOptions {
+  /** @deprecated Update checks ignore this option. Set `endpoint` for a custom web URL. */
+  apiEndpoint?: string;
   endpoint?: string;
   pollIntervalMs?: number;
   staleTimeMs?: number;
