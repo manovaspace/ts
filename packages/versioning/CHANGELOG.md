@@ -1,5 +1,11 @@
 # @manovaspace/versioning
 
+## 0.4.0
+
+### Minor Changes
+
+- 3dcb896: The update notice now compares web builds through `/api/web-version` instead of checking the API build. Set `endpoint` for a custom web URL. The hook and toast still accept `apiEndpoint` but ignore it. The hook also accepts `snoozeMs` to change the one-hour dismissal period.
+
 ## 0.3.0
 
 ### Minor Changes
