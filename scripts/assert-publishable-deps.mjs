@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Fail if publishable fields still use pnpm catalog: (breaks external consumers). */
+/** Fail if publishable fields still use catalog: or workspace: (breaks external consumers). */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -14,9 +14,11 @@ for (const field of [
   const deps = pkg[field];
   if (!deps) continue;
   for (const [name, spec] of Object.entries(deps)) {
-    if (spec === "catalog:" || String(spec).includes("catalog:")) {
+    const specStr = String(spec);
+    if (specStr.includes("catalog:") || specStr.includes("workspace:")) {
+      const protocol = specStr.includes("catalog:") ? "catalog:" : "workspace:";
       console.error(
-        `${pkg.name}: ${field}.${name} uses catalog: — use real semver before publish`,
+        `${pkg.name}: ${field}.${name} uses ${protocol} — use real semver before publish`,
       );
       process.exit(1);
     }
